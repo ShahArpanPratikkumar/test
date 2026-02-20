@@ -1,68 +1,308 @@
-body {
-  font-family: Arial, sans-serif;
+/* Font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
 }
 
+/* Body */
+
+body {
+  background: #f4f6f9;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Main Container */
+
 .container {
-  padding: 20px;
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
 }
 
 /* Navbar */
 
 .navbar {
-  background: #222;
+  background: #2563eb; /* Blue */
   color: white;
-  padding: 15px;
+  padding: 15px 25px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
+.navbar h2 {
+  font-weight: 600;
+}
+
+/* Links */
+
 .link {
-  color: white;
-  margin: 0 10px;
+  color: #e0e7ff;
+  margin-left: 18px;
   text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 3px;
+  transition: 0.3s;
+}
+
+.link:hover {
+  color: white;
 }
 
 .link.active {
-  color: yellow;
-  font-weight: bold;
+  color: #fde047; /* Yellow highlight */
+  border-bottom: 2px solid #fde047;
+}
+
+/* Headings */
+
+h1,
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1e293b;
 }
 
 /* Cards */
 
 .card-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
 }
 
 .card {
-  border: 1px solid #ccc;
-  padding: 15px;
-  border-radius: 8px;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #475569;
 }
 
 /* Form */
 
 .form {
-  max-width: 400px;
+  background: white;
+  max-width: 420px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
 }
 
 .form input {
   width: 100%;
-  padding: 8px;
-  margin: 5px 0;
-}
-
-.form button {
-  padding: 8px 15px;
-  margin-top: 10px;
-}
-
-.error {
-  color: red;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
   font-size: 14px;
 }
 
+.form input:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* Radio */
+
+.form label {
+  margin-right: 15px;
+  font-size: 14px;
+}
+
+/* Button */
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* Messages */
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
 .success {
-  color: green;
+  color: #16a34a;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Counter */
+
+.counter-box {
+  background: white;
+  max-width: 320px;
+  margin: auto;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+/* Counter Buttons */
+
+.counter-box button {
+  margin: 5px;
+  min-width: 90px;
+}
+
+/* Recently Added */
+
+.recent {
+  background: white;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+
+/* Radio Group Fix */
+
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 10px 0;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.radio-group input[type="radio"] {
+  accent-color: #2563eb;
+  transform: scale(1.1);
+}
+
+/* Counter Improvements */
+
+.counter-value {
+  font-size: 45px;
+  margin: 15px 0;
+  font-weight: 600;
+}
+
+.counter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.counter-buttons button {
+  padding: 10px 16px;
+  min-width: 100px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.counter-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* Smooth Page Spacing */
+
+h1,
+h2 {
+  margin-bottom: 25px;
+}
+
+/* Input Hover Effect */
+
+.form input:hover {
+  border-color: #94a3b8;
+}
+
+/* Form Button Full Width */
+
+.form button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* Student Card Enhancement */
+
+.card {
+  border-left: 4px solid #2563eb;
+}
+
+/* Loading Text Style */
+
+h3 {
+  text-align: center;
+  margin-top: 30px;
+  color: #2563eb;
+}
+
+/* Smooth Animation */
+
+.card,
+.form,
+.counter-box {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

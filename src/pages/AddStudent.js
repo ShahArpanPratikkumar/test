@@ -95,29 +95,29 @@ function AddStudent() {
         />
         <p className="error">{errors.phone}</p>
 
-        <div>
-          <label>
-            <input
-              type="radio"
-              name="gender"
-              value="Male"
-              onChange={handleChange}
-              checked={form.gender === "Male"}
-            />
-            Male
-          </label>
+        <div className="radio-group">
+  <label>
+    <input
+      type="radio"
+      name="gender"
+      value="Male"
+      checked={form.gender === "Male"}
+      onChange={handleChange}
+    />
+    Male
+  </label>
 
-          <label>
-            <input
-              type="radio"
-              name="gender"
-              value="Female"
-              onChange={handleChange}
-              checked={form.gender === "Female"}
-            />
-            Female
-          </label>
-        </div>
+  <label>
+    <input
+      type="radio"
+      name="gender"
+      value="Female"
+      checked={form.gender === "Female"}
+      onChange={handleChange}
+    />
+    Female
+  </label>
+</div>
 
         <button type="submit">Submit</button>
 
