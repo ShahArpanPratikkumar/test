@@ -4,11 +4,8 @@ function Home() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem("students"));
-
-    if (data) {
-      setCount(data.length);
-    }
+    const data = JSON.parse(localStorage.getItem("students")) || [];
+    setCount(data.length);
   }, []);
 
   return (

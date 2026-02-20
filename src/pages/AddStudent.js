@@ -1,62 +1,67 @@
 import React, { useState } from "react";
 
 function AddStudent() {
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    gender: "",
+    gender: ""
   });
 
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState("");
-  const [students, setStudents] = useState([]);
 
   const validate = () => {
+
     let err = {};
 
     if (!form.name) err.name = "Name required";
 
-    if (!form.email.includes("@")) err.email = "Invalid email";
+    if (!form.email.includes("@"))
+      err.email = "Invalid Email";
 
     if (!/^\d{10}$/.test(form.phone))
-      err.phone = "Phone must be 10 digits";
+      err.phone = "10 digits required";
 
     return err;
   };
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
   };
 
   const handleSubmit = (e) => {
+
     e.preventDefault();
 
     const err = validate();
 
-    if (Object.keys(err).length > 0) {
+    if (Object.keys(err).length) {
       setErrors(err);
-      setSuccess("");
       return;
     }
 
-    const oldData = JSON.parse(localStorage.getItem("students")) || [];
+    const old =
+      JSON.parse(localStorage.getItem("students")) || [];
 
-    const newStudent = { ...form };
+    const updated = [...old, form];
 
-    const updated = [...oldData, newStudent];
+    localStorage.setItem(
+      "students",
+      JSON.stringify(updated)
+    );
 
-    localStorage.setItem("students", JSON.stringify(updated));
-
-    setStudents(updated);
-
-    setSuccess("Student Added Successfully!");
+    setSuccess("Student Added!");
 
     setForm({
       name: "",
       email: "",
       phone: "",
-      gender: "",
+      gender: ""
     });
 
     setErrors({});
@@ -64,12 +69,12 @@ function AddStudent() {
 
   return (
     <div>
+
       <h2>Add Student</h2>
 
-      <form onSubmit={handleSubmit} className="form">
+      <form className="form" onSubmit={handleSubmit}>
 
         <input
-          type="text"
           name="name"
           placeholder="Name"
           value={form.name}
@@ -78,7 +83,6 @@ function AddStudent() {
         <p className="error">{errors.name}</p>
 
         <input
-          type="email"
           name="email"
           placeholder="Email"
           value={form.email}
@@ -87,7 +91,6 @@ function AddStudent() {
         <p className="error">{errors.email}</p>
 
         <input
-          type="text"
           name="phone"
           placeholder="Phone"
           value={form.phone}
@@ -96,42 +99,39 @@ function AddStudent() {
         <p className="error">{errors.phone}</p>
 
         <div className="radio-group">
-  <label>
-    <input
-      type="radio"
-      name="gender"
-      value="Male"
-      checked={form.gender === "Male"}
-      onChange={handleChange}
-    />
-    Male
-  </label>
 
-  <label>
-    <input
-      type="radio"
-      name="gender"
-      value="Female"
-      checked={form.gender === "Female"}
-      onChange={handleChange}
-    />
-    Female
-  </label>
-</div>
+          <label>
+            <input
+              type="radio"
+              name="gender"
+              value="Male"
+              checked={form.gender === "Male"}
+              onChange={handleChange}
+            />
+            Male
+          </label>
 
-        <button type="submit">Submit</button>
+          <label>
+            <input
+              type="radio"
+              name="gender"
+              value="Female"
+              checked={form.gender === "Female"}
+              onChange={handleChange}
+            />
+            Female
+          </label>
+
+        </div>
+
+        <button type="submit">
+          Submit
+        </button>
 
         <p className="success">{success}</p>
+
       </form>
 
-      {/* Bonus Display */}
-      <h3>Recently Added</h3>
-
-      {students.map((s, i) => (
-        <p key={i}>
-          {s.name} - {s.email}
-        </p>
-      ))}
     </div>
   );
 }
